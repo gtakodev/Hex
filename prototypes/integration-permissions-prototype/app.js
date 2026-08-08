@@ -14,7 +14,7 @@ const scenarios = {
     shortcuts: "not-requested",
     insertion: "not-requested",
     lock: "unlocked",
-    clipboard: "private-mode",
+    clipboard: "ordinary",
     token: "none",
   },
   ready: {
@@ -24,7 +24,7 @@ const scenarios = {
     shortcuts: "ready",
     insertion: "ready",
     lock: "unlocked",
-    clipboard: "private-mode",
+    clipboard: "ordinary",
     token: "fresh",
   },
   denied: {
@@ -34,7 +34,7 @@ const scenarios = {
     shortcuts: "ready",
     insertion: "denied",
     lock: "unlocked",
-    clipboard: "private-mode",
+    clipboard: "ordinary",
     token: "discarded",
   },
   "damaged-token": {
@@ -44,7 +44,7 @@ const scenarios = {
     shortcuts: "ready",
     insertion: "repairable",
     lock: "unlocked",
-    clipboard: "private-mode",
+    clipboard: "ordinary",
     token: "invalid",
   },
   revoked: {
@@ -54,7 +54,7 @@ const scenarios = {
     shortcuts: "ready",
     insertion: "revoked",
     lock: "unlocked",
-    clipboard: "private-mode",
+    clipboard: "ordinary",
     token: "discarded",
   },
   "portal-restart": {
@@ -74,7 +74,7 @@ const scenarios = {
     shortcuts: "suspended",
     insertion: "gated",
     lock: "locked",
-    clipboard: "private-mode",
+    clipboard: "ordinary",
     token: "fresh",
   },
   "unverified-delivery": {
@@ -84,7 +84,7 @@ const scenarios = {
     shortcuts: "ready",
     insertion: "submitted",
     lock: "unlocked",
-    clipboard: "private-mode",
+    clipboard: "ordinary",
     token: "fresh",
   },
 }
@@ -229,7 +229,7 @@ function trustDisclosure() {
       <ul>
         <li><span>${icon("keyboard")}</span><div><strong>Keyboard only</strong><small>No screen, pointer, camera, or network access is requested.</small></div></li>
         <li><span>${icon("lock")}</span><div><strong>Password fields are not detectable</strong><small>The portal accepts typing there, so never trigger dictation for a secret. Delivery is blocked while the session is locking, locked, or unknown.</small></div></li>
-        <li><span>${icon("clipboard")}</span><div><strong>Every result is placed on the clipboard first</strong><small>A KDE private hint keeps it out of Klipper history, but other clipboard readers may still see it.</small></div></li>
+        <li><span>${icon("clipboard")}</span><div><strong>Every result is placed on the clipboard first</strong><small>It is an ordinary clipboard item: Klipper may retain it and other clipboard readers may observe it.</small></div></li>
       </ul>
     </div>`
 }
@@ -293,7 +293,7 @@ function guidedVariant(current) {
           <div>${icon("key")}<span>Hold and Lock shortcuts</span>${statusPill(scenario.shortcuts)}</div>
           <div>${icon("keyboard")}<span>Best-effort insertion</span>${statusPill(scenario.insertion)}</div>
           <div>${icon("lock")}<span>Independent lock gate</span><b>${scenario.lock === "unlocked" ? "Observing" : "Blocked"}</b></div>
-          <div>${icon("clipboard")}<span>Clipboard recovery</span><b>${scenario.clipboard === "private-mode" ? "Klipper-suppressed" : "Unavailable"}</b></div>
+          <div>${icon("clipboard")}<span>Clipboard recovery</span><b>${scenario.clipboard === "ordinary" ? "Klipper-visible" : "Unavailable"}</b></div>
         </div>
         <details><summary>What Quiet Signal can and cannot verify</summary><p>A submitted paste chord is counted as delivery, not proof of insertion. Your Transcript always remains in History and on the clipboard for manual recovery.</p></details>
         <div class="wizard-actions"><button class="text-button" data-step="intro">Review explanation</button><button class="primary">Finish</button></div>
@@ -346,7 +346,7 @@ function centerVariant(current) {
       <div class="boundary-title"><div>${icon("shield")}<h2>Safety boundaries</h2></div><button class="text-button">Full explanation</button></div>
       <div class="boundary-grid">
         <div>${icon("lock")}<strong>Lock gate</strong><span>Never insert while locking, locked, or unknown.</span></div>
-        <div>${icon("clipboard")}<strong>Clipboard recovery</strong><span>Results stay copyable; KDE's private hint suppresses Klipper history.</span></div>
+        <div>${icon("clipboard")}<strong>Clipboard recovery</strong><span>Results stay copyable; Klipper and other clipboard readers may retain or observe them.</span></div>
         <div>${icon("info")}<strong>No insertion proof</strong><span>A sent Ctrl+V chord cannot confirm that the focused object changed.</span></div>
       </div>
     </section>
@@ -466,4 +466,3 @@ document.addEventListener("keydown", (event) => {
 
 window.addEventListener("popstate", render)
 render()
-
